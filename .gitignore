@@ -1,0 +1,11 @@
+.DS_Store
+*.log
+node_modules/
+bin/
+obj/
+.vs/
+.idea/
+*.user
+TestResults/
+[Dd]ebug/
+[Rr]elease/

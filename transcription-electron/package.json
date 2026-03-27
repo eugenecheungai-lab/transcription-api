@@ -1,0 +1,16 @@
+{
+  "name": "transcription-electron",
+  "version": "1.0.0",
+  "description": "Drop an audio file to transcribe via the local Transcription API",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.2.1"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "form-data": "^4.0.1"
+  }
+}

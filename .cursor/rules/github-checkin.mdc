@@ -1,0 +1,60 @@
+---
+description: GitHub check-in workflow — ask who to include, then commit/push using placeholders for account info
+alwaysApply: true
+---
+
+# GitHub Check-in
+
+When the user asks for a **GitHub check-in** (commit, push, or sync to GitHub):
+
+## 1. Query who to include
+
+**Before** staging, committing, or pushing, ask:
+
+- **"Who do you want to include in this GitHub check-in?"**
+
+Interpret their answer as:
+
+- **Reviewers/collaborators** — people to notify or request review from (use placeholders or their input when creating PRs/mentions).
+- **Scope of changes** — if they name files or areas, only include those in the check-in; otherwise use the usual git status/diff to propose what will be included.
+
+Confirm the list (e.g. "Including [names/files] for this check-in. Proceed?") then continue.
+
+## 2. Account and config
+
+**Filled in (use these):**
+
+| Purpose | Value |
+|--------|--------|
+| GitHub username | `eugenecheungai-lab` |
+| GitHub email | `eugene.cheung.ai@gmail.com` |
+| SSH key path | *(fill in below if you use SSH)* |
+| Org/team name | *(fill in below if you have one)* |
+| Default reviewers | *(fill in below: GitHub usernames to suggest when user doesn’t specify)* |
+
+**Values to fill in (edit this file):**
+
+- **SSH key path:** e.g. `~/.ssh/id_ed25519` or `~/.ssh/id_rsa` — leave blank if you use HTTPS only.
+- **Org/team name:** e.g. `my-org` or `my-team` — for PR/team context.
+- **Default reviewers:** e.g. `alice`, `bob` — suggested when “who to include?” is skipped or they say “same as usual”.
+
+**Per project only (do not store here):**
+
+- **Repo URL** — Use the current repo’s `origin` or ask when setting up a new project.
+
+**Authentication (never put in this file):**
+
+- **PAT / token** — User configures once via Git credential helper, macOS Keychain, or env `GITHUB_TOKEN`. When suggesting push, assume credentials are already configured; if push fails, remind them to set up PAT or SSH.
+
+## 3. Check-in steps (after user confirms who to include)
+
+1. **Status** — Run `git status` (and optionally `git diff`) to see what will be included.
+2. **Stage** — Stage only what the user agreed to include (files/branches they specified, or proposed list they confirmed).
+3. **Commit** — Use a clear commit message; suggest one if needed.
+4. **Push** — Use the placeholder remote URL or `origin` and remind them to have `YOUR_GITHUB_TOKEN` or SSH key configured.
+5. **PR / notify** — If they asked to include specific people, output a snippet for opening a PR or a message body with `@REVIEWERS_PLACEHOLDER` or "CC: [names they gave]" so they can paste and fill in.
+
+## 4. Security
+
+- Do **not** store or echo real tokens, passwords, or keys.
+- Prefer suggesting they set credentials via environment variables or Git credential helper rather than putting secrets in the rule or in commands.

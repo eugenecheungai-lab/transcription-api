@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>TranscriptionApi</RootNamespace>
+    <UserSecretsId>8f0d5c3a-4c7e-4b1a-9e2f-1a2b3c4d5e6f</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TranscriptionApi.Application\TranscriptionApi.Application.csproj" />
+    <ProjectReference Include="..\TranscriptionApi.Infrastructure\TranscriptionApi.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

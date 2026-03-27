@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transcribe</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Transcribe</h1>
+    <p class="hint">Drop an audio file here (API must be running).</p>
+
+    <label class="field">
+      <span>API base URL</span>
+      <input id="apiBase" type="text" value="http://127.0.0.1:5088" spellcheck="false" />
+    </label>
+
+    <label class="field">
+      <span>OpenAI API key (sent only to your local API; optional if the API already has a key)</span>
+      <input id="openAiKey" type="password" placeholder="sk-…" spellcheck="false" autocomplete="off" />
+    </label>
+
+    <div id="dropzone" tabindex="0">
+      <span id="dropLabel">Drop file or click to choose</span>
+      <input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.flac,.aac,.ogg,.opus,.webm,.mp4,.mpeg,.wma" hidden />
+    </div>
+
+    <p id="status" class="status" aria-live="polite"></p>
+    <pre id="preview" class="preview" hidden></pre>
+
+    <footer class="footer">
+      <div id="resultBlock" class="result" hidden>
+        <span class="result-label">Saved to:</span>
+        <button type="button" class="linklike" id="pathLink" title="Open in default app"></button>
+        <div class="result-actions">
+          <button type="button" id="btnOpen">Open file</button>
+          <button type="button" id="btnReveal">Reveal in folder</button>
+        </div>
+      </div>
+    </footer>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
